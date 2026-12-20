@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- خصوصية: canRetrieveWindowContent=false — لا قراءة محتوى شاشة إطلاقًا.
+     packageNames فارغة في البداية لأن اسم حزمة اللعبة يُلتقط على الجهاز،
+     وبمجرد التقاطه تُقيَّد الخدمة به برمجيًا (setServiceInfo) فلا تصلها
+     أحداث أي تطبيق آخر. قبل الالتقاط يُفحص اسم الحزمة في الكود فقط.
+     canTakeScreenshot: لقطات مصغرة في الذاكرة فقط، لا حفظ ولا إرسال. -->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:accessibilityEventTypes="typeWindowStateChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:canRetrieveWindowContent="false"
+    android:canPerformGestures="true"
+    android:canTakeScreenshot="true"
+    android:notificationTimeout="50"
+    android:description="@string/a11y_desc"/>

@@ -1,0 +1,16 @@
+# نواتج البناء
+*.apk
+*.idsig
+*.aab
+build/
+
+# التوقيع والأسرار — لا تُدفع أبدًا
+signing/
+*.keystore
+*.jks
+*.pass
+.env
+.env.*
+*.tmp
+*.log
+.DS_Store
