@@ -21,6 +21,7 @@ import java.util.Locale;
 /** واجهة عربية RTL: حالة حية، معايرة، تشغيل/إيقاف، وشرح خصوصية صريح. */
 public class MainActivity extends Activity {
     private TextView statusView;
+    private TextView updateStatusView;
     private final Handler handler = new Handler();
     private EditText etLeft, etTop, etRight, etBottom, etRows, etCols,
             etSpeed, etSims, etPackage;
@@ -123,10 +124,22 @@ public class MainActivity extends Activity {
             if (svc != null) svc.stopEngine("اتوقف من الواجهة");
         }));
 
+        root.addView(section("٥) التحديثات"));
+        root.addView(body("اضغط الزر في أي وقت للبحث عن آخر تحديث فورًا — "
+                + "مش لازم تقفل وتفتح. ولو في نسخة أحدث هتتنزّل من جوه البرنامج "
+                + "نفسه ويفتح المثبّت، من غير متصفح."));
+        updateStatusView = body("لسه ما اتعملش بحث يدوي عن تحديث.");
+        updateStatusView.setBackgroundColor(0xFFE8EEF7);
+        updateStatusView.setPadding(24, 18, 24, 18);
+        root.addView(updateStatusView);
+        root.addView(button("🔄 البحث عن آخر تحديث", v ->
+                UpdateChecker.checkManually(this,
+                        text -> updateStatusView.setText(text))));
+
         root.addView(section("الخصوصية والحدود"));
         root.addView(body("• لقطات مصغّرة في الذاكرة فقط، تُحلَّل وتُرمى: لا حفظ ولا إرسال.\n"
                 + "• canRetrieveWindowContent=false: لا قراءة لنصوص أو محتوى أي شاشة.\n"
-                + "• الإنترنت فقط لفحص تحديثات التطبيق من GitHub Releases عند الفتح.\n"
+                + "• الإنترنت فقط لفحص/تنزيل تحديثات التطبيق من GitHub Releases (عند الفتح أو بزر البحث)، والتنزيل من جوه البرنامج.\n"
                 + "• ممنوع الشراء: لا نقر على أي زر شراء/عرض/تأكيد؛ أي شاشة غير اللوحة = وقوف وانتظار.\n"
                 + "• القراءة بالألوان تقريبية: لو المعايرة غلط هتقف الحركات أو تخطئ — عايِر على تليفونك.\n"
                 + "• استخدام أتمتة في لعبة قد يخالف شروطها وقد يعرض الحساب لعقوبة — القرار والمسؤولية عليك."));
